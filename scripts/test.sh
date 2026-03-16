@@ -2,7 +2,7 @@
 cd "$(cd $(dirname $0); pwd)/.."
 echo "All parameters: $@"
 
-export HF_HOME="/mnt/sh/mmvision/home/changlitang/huggingface"
+# export HF_HOME="/mnt/sh/mmvision/home/changlitang/huggingface"
 
 DATASET=1
 MODEL=1
