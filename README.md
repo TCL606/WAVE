@@ -22,6 +22,7 @@
 ---
 
 ## 🔥 News
+*   **[2026/07/30]**: 💻 WAVE can now be loaded directly via Hugging Face `transformers`!
 *   **[2026/02/11]**: 🚀 We released the official code and model checkpoints!
 *   **[2026/02/06]**: 🎉 **WAVE** has been accepted to **ICLR 2026 as an Oral Presentation**!
 
@@ -87,7 +88,27 @@ We provide the model checkpoint on Hugging Face.
 
 ## 🚀 Quick Start
 
-To evaluate WAVE on your own datasets or benchmarks, follow these steps:
+### 1. Basic Usage (Hugging Face Transformers)
+
+We have implemented a lightweight usage method. You can load and use WAVE directly using the Hugging Face `transformers` library:
+
+```python
+import torch
+from transformers import AutoModel, AutoTokenizer
+
+# Load the model and tokenizer
+model_id = "tsinghua-ee/WAVE-7B"
+tokenizer = AutoTokenizer.from_pretrained(model_id, trust_remote_code=True)
+model = AutoModel.from_pretrained(
+    model_id, 
+    trust_remote_code=True, 
+    torch_dtype=torch.bfloat16
+).cuda()
+```
+
+### 2. Benchmark Evaluation
+
+If you want to evaluate WAVE using our code, you should follow these steps:
 
 1.  **Download Models**: including the [WAVE checkpoint](https://huggingface.co/tsinghua-ee/WAVE-7B) and the [BEATs checkpoint](https://1drv.ms/u/s!AqeByhGUtINrgcpj8ujXH1YUtxooEg?e=E9Ncea). Modify the path in `train_qwen.py`: https://github.com/TCL606/WAVE/blob/main/qwenvl/train/train_qwen.py#L184, https://github.com/TCL606/WAVE/blob/main/qwenvl/train/train_qwen.py#L269
 2.  **Data Preparation**: Organize your data into the sample JSON format. Refer to the templates provided in the `scripts/` directory, such as:
